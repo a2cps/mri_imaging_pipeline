@@ -51,6 +51,9 @@ SITE_CODES = {
     "RU": "RU_rush",
 }
 
+# participants that must not appear in the imaging log (any site, any visit)
+EXCLUDED_SUBJECTS = {"11253"}
+
 
 # function to filter reponse object for highest record_id+visit repeat instance
 def filter_highest_value(data, identification_keys, key_to_compare):
@@ -341,6 +344,9 @@ def redcap_query():
         except Exception as e:
             print(std_name)
             print(e)
+    uploaded = [
+        item for item in uploaded if item.get("subject_id") not in EXCLUDED_SUBJECTS
+    ]
     return uploaded, date_dict
 
 
